@@ -716,42 +716,6 @@ export interface ApiSiteSettingsSiteSettings extends Struct.SingleTypeSchema {
   };
 }
 
-export interface ApiSponsorsOrPartnersSponsorsOrPartners
-  extends Struct.CollectionTypeSchema {
-  collectionName: 'sponsors_or_partners1';
-  info: {
-    displayName: 'Sponsors or Partners';
-    pluralName: 'sponsors-or-partners1';
-    singularName: 'sponsors-or-partners';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    blurb: Schema.Attribute.Text;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::sponsors-or-partners.sponsors-or-partners'
-    > &
-      Schema.Attribute.Private;
-    logo: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'> &
-      Schema.Attribute.Required;
-    name: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.Unique;
-    order: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
-    publishedAt: Schema.Attribute.DateTime;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    website: Schema.Attribute.String;
-  };
-}
-
 export interface ApiTagTag extends Struct.CollectionTypeSchema {
   collectionName: 'tags';
   info: {
@@ -1334,7 +1298,6 @@ declare module '@strapi/strapi' {
       'api::opening-hours.opening-hours': ApiOpeningHoursOpeningHours;
       'api::review.review': ApiReviewReview;
       'api::site-settings.site-settings': ApiSiteSettingsSiteSettings;
-      'api::sponsors-or-partners.sponsors-or-partners': ApiSponsorsOrPartnersSponsorsOrPartners;
       'api::tag.tag': ApiTagTag;
       'api::team-members.team-members': ApiTeamMembersTeamMembers;
       'plugin::content-releases.release': PluginContentReleasesRelease;
